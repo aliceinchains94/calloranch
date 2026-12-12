@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  height: 100vh; height: 100dvh;
+  overflow: hidden;
+  font-family: "Rockwell", "Georgia", serif;
+  color: #fff;
+  /* blue sky fading into a sandy desert */
+  background: linear-gradient(#0b2a5b 0%, #1e5fb5 55%, #5aa9e6 75%, #d9b26f 75.1%, #b88a4a 100%);
+}
+
+#world {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8px 10px; pointer-events: none;
+  transition: transform 1.6s ease-in, opacity 1.6s ease-in;
+}
+#world > * { pointer-events: auto; }
+
+h1 {
+  font-size: clamp(22px, 6vw, 38px);
+  color: #ffe08a; text-shadow: 3px 3px 0 #6b3f12;
+  letter-spacing: 1px;
+}
+
+/* ---- stats ---- */
+#stats { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; justify-content: center; }
+.stat { display: flex; align-items: center; gap: 3px; }
+.bar { width: 52px; height: 12px; background: #0a1d40; border: 2px solid #ffe08a; border-radius: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: #4fd1ff; transition: width .4s; }
+
+/* ---- cowboy ---- */
+#stage { position: relative; flex: 1; width: 100%; max-width: 420px; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+#cowboy { height: 92%; max-height: 100%; max-width: 100%; object-fit: contain; animation: bob 2.2s ease-in-out infinite; user-select: none; -webkit-user-drag: none; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+#cowboy.happy { animation: hop .5s 2; }
+@keyframes hop { 50% { transform: translateY(-26px) rotate(-3deg); } }
+
+#bubble {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%) scale(0);
+  background: #fff8dc; color: #5a3410; border: 3px solid #6b3f12; border-radius: 16px;
+  padding: 8px 12px; font-weight: bold; text-align: center; width: max-content; max-width: 90%;
+  transition: transform .2s; z-index: 5;
+}
+#bubble.show { transform: translateX(-50%) scale(1); }
+
+#fx { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.float { position: absolute; left: 50%; bottom: 40%; font-size: 44px; animation: rise 1.2s forwards; }
+@keyframes rise { to { transform: translateY(-140px) scale(1.4); opacity: 0; } }
+
+/* ---- buttons ---- */
+#buttons { display: flex; gap: 6px; padding: 8px 0 10px; }
+#buttons button {
+  width: clamp(54px, 17vw, 76px); padding: 8px 2px;
+  font: bold 13px "Rockwell", Georgia, serif; line-height: 1.3;
+  background: #8a5a2b; color: #fff4d6;
+  border: 3px solid #4a2c0f; border-radius: 10px;
+  box-shadow: 0 4px 0 #4a2c0f; cursor: pointer;
+}
+#buttons button:active { transform: translateY(3px); box-shadow: 0 1px 0 #4a2c0f; }
+
+/* ---- draggable decor ---- */
+.piece {
+  position: absolute; bottom: 90px; width: clamp(50px, 16vw, 90px);
+  touch-action: none; cursor: grab; user-select: none; -webkit-user-drag: none;
+  z-index: 6;
+}
+#head { left: 6px; }
+#body { right: 6px; width: clamp(34px, 11vw, 60px); }
+.piece.back { transition: transform .6s cubic-bezier(.3, 1.8, .5, 1); } /* springy return */
+
+.cactus { position: absolute; font-size: 40px; bottom: 80px; pointer-events: none !important; }
+.c1 { left: 28%; bottom: 74px; font-size: 32px; opacity: .9; }
+.c2 { right: 26%; bottom: 74px; }
+
+/* ---- black hole ---- */
+.hole {
+  position: absolute; z-index: 1; top: 120px; right: 18px;
+  width: 80px; height: 80px; border-radius: 50%; cursor: pointer;
+  background: conic-gradient(#ff9d2e, #fff2c4, #ff6a00, #ffd08a, #ff9d2e);
+  box-shadow: 0 0 30px 6px rgba(255,150,40,.7);
+  animation: spin 5s linear infinite;
+  transform: scale(var(--s, 1));
+  transition: transform .7s ease-out;
+}
+.hole::after { content: ""; position: absolute; inset: 24%; background: #000; border-radius: 50%; box-shadow: 0 0 20px 8px #000; }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* swallowed state */
+body.swallowed #world { transform: scale(.02) rotate(540deg); opacity: 0; pointer-events: none; }
+body.swallowed { background: #000; transition: background 2s; }
+
+/* ---- reset ---- */
+#reset {
+  position: fixed; z-index: 30; bottom: 8px; left: 50%; transform: translateX(-50%);
+  background: #1e5fb5; color: #fff; border: 3px solid #ffe08a; border-radius: 20px;
+  padding: 7px 14px; font: bold 13px "Rockwell", Georgia, serif; cursor: pointer;
+}
+
+/* ---- warning ---- */
+#warning { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+#warning.hidden { display: none; }
+.box { background: #fff4d6; color: #5a3410; border: 5px solid #6b3f12; border-radius: 14px; padding: 22px; text-align: center; font-size: 24px; font-weight: bold; margin: 20px; }
+.box button { margin-top: 14px; font: bold 16px "Rockwell", Georgia, serif; padding: 8px 16px; background: #1e5fb5; color: #fff; border: 3px solid #0a1d40; border-radius: 10px; }

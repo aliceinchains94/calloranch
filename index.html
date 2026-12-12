@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Take Care of Calloway</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div id="hole" class="hole" title="Press me"></div>
+
+
+  <div id="world">
+    <h1>CalloRanch</h1>
+
+    <!-- Stat bars -->
+    <div id="stats">
+      <div class="stat"><span>🍖</span><div class="bar"><i id="hunger"></i></div></div>
+      <div class="stat"><span>💧</span><div class="bar"><i id="thirst"></i></div></div>
+      <div class="stat"><span>🪕</span><div class="bar"><i id="fun"></i></div></div>
+      <div class="stat"><span>🧼</span><div class="bar"><i id="clean"></i></div></div>
+      <div class="stat"><span>💤</span><div class="bar"><i id="sleep"></i></div></div>
+    </div>
+
+    <!-- The cowboy -->
+    <div id="stage">
+      <div id="bubble"></div>
+      <div id="fx"></div>
+      <img id="cowboy" src="callocow-Photoroom.png" alt="Candy the cowboy">
+    </div>
+
+    <!-- Care buttons -->
+    <div id="buttons">
+      <button data-stat="hunger" data-icon="🍖">🍖<br>feed</button>
+      <button data-stat="thirst" data-icon="💧">💧<br>water</button>
+      <button data-stat="fun" data-icon="🪕">🪕<br>play</button>
+      <button data-stat="clean" data-icon="🧼">🧼<br>wash</button>
+      <button data-stat="sleep" data-icon="😴">💤<br>sleep</button>
+    </div>
+
+
+    <img class="piece" id="head" src="callohea-Photoroom.png" alt="head">
+    <img class="piece" id="body" src="callobod-Photoroom.png" alt="body">
+    <div class="cactus c1">🌵</div>
+    <div class="cactus c2">🌵</div>
+  </div>
+
+
+  <div id="warning" class="hidden">
+    <div class="box">
+      <p>u WILL take care of him</p>
+      <button id="ok">my bad bro</button>
+    </div>
+  </div>
+
+  <!-- Reset button (always on top) -->
+  <button id="reset">bring everything back</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
